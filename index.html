@@ -125,50 +125,11 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Top-right gold-rimmed circular controls */
-    .top-actions {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top, 14px));
-      right: max(14px, env(safe-area-inset-right, 14px));
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      transition: opacity 0.4s ease;
-    }
-
-    .top-actions.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--btn-border);
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(242, 207, 132, 0.12);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .icon-btn:hover,
-    .icon-btn:active {
-      transform: scale(1.07);
-      background: rgba(94, 15, 32, 0.9);
-      box-shadow: 0 6px 24px rgba(242, 207, 132, 0.28);
-    }
-
-    .icon-btn svg {
-      width: 18px;
-      height: 18px;
+    /* Bottom controls row on the opening screen (matches opened card buttons) */
+    .front-controls {
+      position: relative;
+      z-index: 6;
+      flex-shrink: 0;
     }
 
     /* ========== 1. OPENING ENVELOPE SCREEN ========== */
@@ -177,12 +138,17 @@
       inset: 0;
       z-index: 10;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: clamp(10px, 1.8dvh, 16px);
       padding:
-        max(36px, env(safe-area-inset-top, 36px))
-        26px
-        max(46px, env(safe-area-inset-bottom, 46px));
+        max(22px, env(safe-area-inset-top, 22px))
+        24px
+        max(20px, env(safe-area-inset-bottom, 20px));
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       cursor: pointer;
       transition: opacity 0.58s ease, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -198,10 +164,11 @@
       width: 100%;
       max-width: 392px;
       height: auto;
-      max-height: 92dvh;
+      max-height: calc(100dvh - 100px);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex: 0 1 auto;
     }
 
     /* Flowing burgundy satin ribbon curls peeking from behind the arch edges */
@@ -248,7 +215,7 @@
       z-index: 2;
       width: 100%;
       height: auto;
-      max-height: 92dvh;
+      max-height: calc(100dvh - 100px);
       border-radius: 999px 999px 20px 20px;
       background: linear-gradient(180deg, var(--arch-top) 0%, var(--arch-mid) 56%, var(--arch-bottom) 100%);
       border: 2px solid #e6be72;
@@ -792,6 +759,7 @@
         max(18px, env(safe-area-inset-top, 18px))
         16px
         max(18px, env(safe-area-inset-bottom, 18px));
+      overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       pointer-events: none;
@@ -1168,16 +1136,17 @@
     }
 
     @media (max-width: 360px) {
-      #envelope-screen { padding: 34px 18px 42px; }
-      .front-arch { padding: 38px 16px 22px; }
+      #envelope-screen { padding: max(18px, env(safe-area-inset-top, 18px)) 18px max(18px, env(safe-area-inset-bottom, 18px)); }
+      .front-arch { padding: 34px 16px 20px; }
       .btn { font-size: 0.62rem; padding: 8px 11px; }
       .front-meta { font-size: 0.56rem; gap: 6px; }
     }
 
     @media (max-height: 760px) {
-      #envelope-screen { padding-top: 24px; padding-bottom: 30px; }
-      .front-arch { padding: 30px 18px 20px; }
-      .front-year { font-size: 3.15rem; }
+      #envelope-screen { padding-top: max(14px, env(safe-area-inset-top, 14px)); padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)); gap: 10px; }
+      .arch-shell, .front-arch { max-height: calc(100dvh - 82px); }
+      .front-arch { padding: 26px 18px 18px; gap: 14px; }
+      .front-year { font-size: 3.05rem; }
       .star-divider { margin-top: 6px; }
       #invitation { padding-top: max(14px, env(safe-area-inset-top, 14px)); padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)); }
       .hero-line-top { font-size: 1.38rem; }
@@ -1192,6 +1161,9 @@
     }
 
     @media (max-height: 640px) {
+      .arch-shell, .front-arch { max-height: calc(100dvh - 76px); }
+      .front-arch { padding: 20px 16px 14px; gap: 8px; }
+      .front-year { font-size: 2.6rem; }
       .hero-ornament { margin-bottom: 2px; font-size: 0.56rem; }
       .hero-line-top { font-size: 1.24rem; }
       .hero-year { font-size: 2.25rem; }
@@ -1230,16 +1202,6 @@
     <path d="M430 90 L430 28 C345 14, 275 68, 195 90 Z" fill="url(#drapeR)" />
     <path d="M430 28 C345 14, 275 68, 195 90" fill="none" stroke="rgba(242,207,132,0.45)" stroke-width="1.2" />
   </svg>
-
-  <!-- Opening Screen Quick Theme + Sound Buttons -->
-  <div class="top-actions" id="top-actions">
-    <button class="icon-btn" id="top-theme-btn" type="button" aria-label="Toggle night theme">
-      <svg id="top-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <button class="icon-btn" id="top-sound-btn" type="button" aria-label="Toggle sound">
-      <svg id="top-sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-    </button>
-  </div>
 
   <!-- 1. Opening Envelope Screen -->
   <div id="envelope-screen" role="button" tabindex="0" aria-label="Tap the envelope to open">
@@ -1380,6 +1342,17 @@
         </div>
       </div>
     </div>
+
+    <div class="controls front-controls">
+      <button class="btn" id="front-sound-btn" type="button" aria-label="Toggle sound">
+        <svg id="front-sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span id="front-sound-label">Sound</span>
+      </button>
+      <button class="btn" id="front-theme-btn" type="button" aria-label="Toggle night theme">
+        <svg id="front-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="front-theme-label">Dark</span>
+      </button>
+    </div>
   </div>
 
   <!-- Main Screen Corner Cherry Blossom Branches (SVG) -->
@@ -1508,7 +1481,6 @@
       const envScreen = document.getElementById("envelope-screen");
       const envWrap = document.getElementById("envelope-wrap");
       const bottomDrape = document.getElementById("bottom-drape");
-      const topActions = document.getElementById("top-actions");
       const blossomTL = document.getElementById("blossom-tl");
       const blossomBL = document.getElementById("blossom-bl");
       const invitationEl = document.getElementById("invitation");
@@ -1519,13 +1491,15 @@
       const soundBtn = document.getElementById("sound-btn");
       const soundIcon = document.getElementById("sound-icon");
       const soundLabel = document.getElementById("sound-label");
-      const topSoundBtn = document.getElementById("top-sound-btn");
-      const topSoundIcon = document.getElementById("top-sound-icon");
+      const frontSoundBtn = document.getElementById("front-sound-btn");
+      const frontSoundIcon = document.getElementById("front-sound-icon");
+      const frontSoundLabel = document.getElementById("front-sound-label");
       const themeBtn = document.getElementById("theme-btn");
       const themeIcon = document.getElementById("theme-icon");
       const themeLabel = document.getElementById("theme-label");
-      const topThemeBtn = document.getElementById("top-theme-btn");
-      const topThemeIcon = document.getElementById("top-theme-icon");
+      const frontThemeBtn = document.getElementById("front-theme-btn");
+      const frontThemeIcon = document.getElementById("front-theme-icon");
+      const frontThemeLabel = document.getElementById("front-theme-label");
 
       let W = 0, H = 0, DPR = 1, horizonY = 0;
       let isNight = false;
@@ -1677,9 +1651,11 @@
 
       function syncSoundUI(muted) {
         const svg = muted ? SOUND_OFF_SVG : SOUND_ON_SVG;
+        const label = muted ? "Muted" : "Sound";
         soundIcon.innerHTML = svg;
-        topSoundIcon.innerHTML = svg;
-        soundLabel.textContent = muted ? "Muted" : "Sound";
+        frontSoundIcon.innerHTML = svg;
+        soundLabel.textContent = label;
+        frontSoundLabel.textContent = label;
       }
 
       function handleSoundToggle(e) {
@@ -1693,15 +1669,17 @@
         isNight = !isNight;
         document.body.classList.toggle("theme-night", isNight);
         const svg = isNight ? SUN_SVG : MOON_SVG;
+        const label = isNight ? "Ivory" : "Dark";
         themeIcon.innerHTML = svg;
-        topThemeIcon.innerHTML = svg;
-        themeLabel.textContent = isNight ? "Ivory" : "Dark";
+        frontThemeIcon.innerHTML = svg;
+        themeLabel.textContent = label;
+        frontThemeLabel.textContent = label;
       }
 
       soundBtn.addEventListener("click", handleSoundToggle);
-      topSoundBtn.addEventListener("click", handleSoundToggle);
+      frontSoundBtn.addEventListener("click", handleSoundToggle);
       themeBtn.addEventListener("click", handleThemeToggle);
-      topThemeBtn.addEventListener("click", handleThemeToggle);
+      frontThemeBtn.addEventListener("click", handleThemeToggle);
 
       // =========================================================
       // CANVAS SETUP
@@ -1927,6 +1905,7 @@
 
       envScreen.addEventListener("click", openInvitation);
       envScreen.addEventListener("keydown", (e) => {
+        if (e.target.closest("button")) return;
         if (e.key === "Enter" || e.key === " ") openInvitation();
       });
       replayBtn.addEventListener("click", (e) => {
